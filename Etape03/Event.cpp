@@ -77,7 +77,7 @@ namespace planning
     return *timing;
   }
 
-  // Affichage : [code=17] Labo C++ (Timing : Mardi a 10h30 (2h00))
+  // Affichage : [code=17] Labo C++
   void Event::display() const
   {
     cout << "[code=" << code << "] " << title;

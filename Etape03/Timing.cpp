@@ -61,7 +61,7 @@ namespace planning
     return duration;
   }
 
-  // Affichage : Mardi a 10h30 (2h00)
+  // Affichage : Mardi a 10h30
   void Timing::display() const
   {
     cout << day << " a ";
@@ -81,10 +81,10 @@ namespace planning
     if (day == FRIDAY) return 4;
     if (day == SATURDAY) return 5;
     if (day == SUNDAY) return 6;
-    return -1;   // jour inconnu (sera interdit a l'etape 5)
+    return -1;   // jour inconnu
   }
 
-  /************************ Operateurs de comparaison ************************/
+  /*Operateurs de comparaison */
   // 1) on compare le jour, 2) a jour egal l'heure de debut,
   // 3) a jour et heure identiques, l'evenement le plus court est anterieur
   bool Timing::operator<(const Timing& t) const

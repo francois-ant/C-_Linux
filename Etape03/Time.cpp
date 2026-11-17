@@ -9,7 +9,7 @@ namespace planning
     minute = 0;
   }
 
-  // Constructeur d'initialisation : heure de la journee (ex : 8h05)
+  // Constructeur d'initialisation : heure de la journee 
   Time::Time(int h, int m)
   {
     cout << "Constructeur d'initialisation de Time (heure, minute)" << endl;
@@ -17,7 +17,7 @@ namespace planning
     minute = m;
   }
 
-  // Constructeur d'initialisation : duree exprimee en minutes (ex : 135 -> 2h15)
+  // Constructeur d'initialisation : duree exprimee en minutes 
   Time::Time(int d)
   {
     cout << "Constructeur d'initialisation de Time (duree)" << endl;
@@ -57,7 +57,7 @@ namespace planning
     return minute;
   }
 
-  // Affichage sous la forme XXhXX (ex : 8h05)
+  // Affichage sous la forme XXhXX 
   void Time::display() const
   {
     cout << hour << "h";
@@ -65,13 +65,13 @@ namespace planning
     cout << minute;
   }
 
-  // Nombre total de minutes depuis 0h00 (ex : 13h30 -> 810)
+  // Nombre total de minutes depuis 0h00 
   int Time::toMinutes() const
   {
     return hour * 60 + minute;
   }
 
-  /************************ Operateur d'affectation ************************/
+  /* Operateur d'affectation */
   Time& Time::operator=(const Time& t)
   {
     if (this != &t)   // protection contre h = h
@@ -82,7 +82,7 @@ namespace planning
     return *this;
   }
 
-  /************************ Operateurs + ************************/
+  /** Operateurs + */
   // Time + int : l'objet courant n'est pas modifie, on retourne un nouvel objet
   Time Time::operator+(int d) const
   {
@@ -101,13 +101,13 @@ namespace planning
     return t + d;
   }
 
-  /************************ Operateurs - ************************/
+  /* Operateurs - */
   Time Time::operator-(int d) const
   {
     return Time(toMinutes() - d);
   }
 
-  // Time - Time : duree separant deux heures (ex : 12h10 - 10h20 = 1h50)
+  // Time - Time : duree separant deux heures 
   Time Time::operator-(const Time& t) const
   {
     return Time(toMinutes() - t.toMinutes());
@@ -119,7 +119,7 @@ namespace planning
     return Time(d - t.toMinutes());
   }
 
-  /************************ Operateurs de comparaison ************************/
+  /* Operateurs de comparaison */
   bool Time::operator<(const Time& t) const
   {
     return toMinutes() < t.toMinutes();
@@ -135,8 +135,8 @@ namespace planning
     return toMinutes() == t.toMinutes();
   }
 
-  /************************ Operateurs << et >> ************************/
-  // Ecrit l'heure sous la forme XXhXX (ex : 8h05) dans le flux
+  /* Operateurs << et >> */
+  // Ecrit l'heure sous la forme XXhXX dans le flux
   ostream& operator<<(ostream& s, const Time& t)
   {
     s << t.hour << "h";
@@ -145,7 +145,7 @@ namespace planning
     return s;
   }
 
-  // Lit une heure encodee sous la forme XXhXX (ex : 14h20)
+  // Lit une heure encodee sous la forme XXhXX 
   istream& operator>>(istream& s, Time& t)
   {
     int h, m;
@@ -164,7 +164,7 @@ namespace planning
     return s;
   }
 
-  /************************ Operateurs ++ et -- ************************/
+  /* Operateurs ++ et -- */
   // Pre-incrementation : on modifie d'abord, puis on retourne l'objet modifie
   Time& Time::operator++()
   {
