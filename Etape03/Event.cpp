@@ -70,14 +70,11 @@ namespace planning
     return title;
   }
 
-  // Si timing vaut nullptr, getTiming() ne sait rien retourner :
-  // ce cas d'erreur est traite a l'etape 5 (exceptions).
   const Timing& Event::getTiming() const
   {
     return *timing;
   }
 
-  // Affichage : [code=17] Labo C++
   void Event::display() const
   {
     cout << "[code=" << code << "] " << title;

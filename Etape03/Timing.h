@@ -16,7 +16,7 @@ namespace planning
       Time start;
       Time duration;
 
-      int dayIndex() const;   // rang du jour : 0 = Lundi ... 6 = Dimanche (-1 si jour inconnu)
+      int dayIndex() const;   
 
     public:
       static const string MONDAY;
@@ -41,7 +41,6 @@ namespace planning
 
       void display() const;
 
-      // Comparaison chronologique : jour, puis heure de debut, puis duree
       bool operator<(const Timing& t) const;
       bool operator>(const Timing& t) const;
       bool operator==(const Timing& t) const;

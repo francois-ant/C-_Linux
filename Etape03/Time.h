@@ -31,12 +31,12 @@ namespace planning
       // Affectation
       Time& operator=(const Time& t);
 
-      // Addition : Time + int et Time + Time (membres), int + Time (friend)
+      // Addition 
       Time operator+(int d) const;
       Time operator+(const Time& t) const;
       friend Time operator+(int d, const Time& t);
 
-      // Soustraction : Time - int et Time - Time (membres), int - Time (friend)
+      // Soustraction 
       Time operator-(int d) const;
       Time operator-(const Time& t) const;
       friend Time operator-(int d, const Time& t);
@@ -50,7 +50,6 @@ namespace planning
       friend ostream& operator<<(ostream& s, const Time& t);
       friend istream& operator>>(istream& s, Time& t);
 
-      // Pre/post incrementation et decrementation (+/- 30 minutes)
       Time& operator++();       // pre-incrementation  : ++h
       Time operator++(int);     // post-incrementation : h++
       Time& operator--();       // pre-decrementation  : --h

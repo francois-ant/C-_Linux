@@ -17,7 +17,7 @@ namespace planning
     minute = m;
   }
 
-  // Constructeur d'initialisation : duree exprimee en minutes 
+  // Constructeur d'initialisation : duree en minutes 
   Time::Time(int d)
   {
     cout << "Constructeur d'initialisation de Time (duree)" << endl;
@@ -57,7 +57,7 @@ namespace planning
     return minute;
   }
 
-  // Affichage sous la forme XXhXX 
+  // Affichage XXhXX 
   void Time::display() const
   {
     cout << hour << "h";
@@ -71,7 +71,6 @@ namespace planning
     return hour * 60 + minute;
   }
 
-  /* Operateur d'affectation */
   Time& Time::operator=(const Time& t)
   {
     if (this != &t)   // protection contre h = h
@@ -82,44 +81,36 @@ namespace planning
     return *this;
   }
 
-  /** Operateurs + */
-  // Time + int : l'objet courant n'est pas modifie, on retourne un nouvel objet
   Time Time::operator+(int d) const
   {
     return Time(toMinutes() + d);
   }
 
-  // Time + Time (heure + duree, ou duree + duree)
   Time Time::operator+(const Time& t) const
   {
     return Time(toMinutes() + t.toMinutes());
   }
 
-  // int + Time : fonction friend car l'operande de gauche est un int
   Time operator+(int d, const Time& t)
   {
     return t + d;
   }
 
-  /* Operateurs - */
   Time Time::operator-(int d) const
   {
     return Time(toMinutes() - d);
   }
 
-  // Time - Time : duree separant deux heures 
   Time Time::operator-(const Time& t) const
   {
     return Time(toMinutes() - t.toMinutes());
   }
 
-  // int - Time : fonction friend car l'operande de gauche est un int
   Time operator-(int d, const Time& t)
   {
     return Time(d - t.toMinutes());
   }
 
-  /* Operateurs de comparaison */
   bool Time::operator<(const Time& t) const
   {
     return toMinutes() < t.toMinutes();
@@ -135,8 +126,6 @@ namespace planning
     return toMinutes() == t.toMinutes();
   }
 
-  /* Operateurs << et >> */
-  // Ecrit l'heure sous la forme XXhXX dans le flux
   ostream& operator<<(ostream& s, const Time& t)
   {
     s << t.hour << "h";
@@ -159,20 +148,17 @@ namespace planning
         t.hour = h;
         t.minute = m;
       }
-      else s.setstate(ios::failbit);   // format invalide : le flux passe en erreur
+      else s.setstate(ios::failbit);   
     }
     return s;
   }
 
-  /* Operateurs ++ et -- */
-  // Pre-incrementation : on modifie d'abord, puis on retourne l'objet modifie
   Time& Time::operator++()
   {
     *this = *this + 30;
     return *this;
   }
 
-  // Post-incrementation : on sauvegarde l'ancienne valeur, on modifie, puis on retourne la copie
   Time Time::operator++(int)
   {
     Time old(*this);

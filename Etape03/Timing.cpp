@@ -61,7 +61,6 @@ namespace planning
     return duration;
   }
 
-  // Affichage : Mardi a 10h30
   void Timing::display() const
   {
     cout << day << " a ";
@@ -71,7 +70,7 @@ namespace planning
     cout << ")";
   }
 
-  // Rang du jour dans la semaine, pour pouvoir comparer deux jours
+  // Faire un rang pour comparer les jours
   int Timing::dayIndex() const
   {
     if (day == MONDAY) return 0;
@@ -84,9 +83,7 @@ namespace planning
     return -1;   // jour inconnu
   }
 
-  /*Operateurs de comparaison */
-  // 1) on compare le jour, 2) a jour egal l'heure de debut,
-  // 3) a jour et heure identiques, l'evenement le plus court est anterieur
+  
   bool Timing::operator<(const Timing& t) const
   {
     if (dayIndex() != t.dayIndex()) return dayIndex() < t.dayIndex();
