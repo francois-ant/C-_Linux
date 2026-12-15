@@ -57,7 +57,6 @@ namespace planning
     return minute;
   }
 
-  // Affichage XXhXX 
   void Time::display() const
   {
     cout << hour << "h";
@@ -134,7 +133,6 @@ namespace planning
     return s;
   }
 
-  // Lit une heure encodee sous la forme XXhXX 
   istream& operator>>(istream& s, Time& t)
   {
     int h, m;

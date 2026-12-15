@@ -80,7 +80,7 @@ namespace planning
     if (day == FRIDAY) return 4;
     if (day == SATURDAY) return 5;
     if (day == SUNDAY) return 6;
-    return -1;   // jour inconnu
+    return -1;
   }
 
   
